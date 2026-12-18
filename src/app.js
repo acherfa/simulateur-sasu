@@ -1,3 +1,4 @@
+// @ts-nocheck
 /* Interface React (sans JSX). Aucun calcul fiscal ici : tout vient de window.FiscalEngine. */
 (function () {
   'use strict';

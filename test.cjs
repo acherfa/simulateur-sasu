@@ -1,4 +1,5 @@
-const E = require('./engine.js');
+// Le moteur est un script UMD : on l'évalue avec un objet module local (compatible "type": "module").
+const E = (() => { const m = { exports: {} }; new Function('module', 'exports', require('fs').readFileSync(__dirname + '/src/engine.js', 'utf8'))(m, m.exports); return m.exports; })();
 let ok = 0, ko = 0;
 function eq(name, got, exp, tol) {
   tol = tol === undefined ? 0.01 : tol;
